@@ -34,7 +34,9 @@
 ## 2. מדיניות פרטיות
 
 ל-Play חובה לספק כתובת URL ציבורית של מדיניות פרטיות.
-1. ערוך את `PRIVACY_POLICY.md` ומלא את השדות המסומנים `FILL IN` (תאריך ואימייל ליצירת קשר).
+1. ערוך את `PRIVACY_POLICY.md` ומלא את השדות המסומנים `FILL IN`. **עדיין פתוח:**
+   - תאריך הפרסום (שורת "Last updated").
+   - אימייל ליצירת קשר (מופיע פעמיים: בסעיף "Deleting your data" ובסעיף "Contact").
 2. פרסם אותו בכתובת ציבורית, למשל דרך GitHub Pages או ישירות מהקובץ בריפו הציבורי.
 3. עדכן את `privacy_policy_url` ב-`app/src/main/res/values/strings.xml` אם הכתובת שונה.
 
@@ -85,11 +87,16 @@ keyPassword=********
    - **Data safety**:
      | שאלה | תשובה |
      |------|-------|
-     | האם האפליקציה אוספת או משתפת נתונים? | כן (רק למשתמשים שמתחברים) |
+     | האם האפליקציה אוספת או משתפת נתונים? | כן. נתוני קריסה (Crashlytics) נאספים מכל המשתמשים, כולל אורחים. פרטי חשבון ותוכן משימות נאספים רק ממשתמשים שמתחברים |
      | Personal info → Name, Email address, User IDs | נאסף, לא משותף. מטרה: App functionality, Account management. אופציונלי (רק עם התחברות) |
      | App activity → Other user-generated content (תוכן המשימות) | נאסף, לא משותף. מטרה: App functionality. אופציונלי |
+     | App info and performance → Crash logs, Diagnostics (Firebase Crashlytics) | נאסף, לא משותף. מטרה: Analytics (תיקון קריסות). **חובה**, נאסף מכל המשתמשים כולל אורחים, אין אפשרות לכבות |
+     | Device or other IDs (מזהה התקנה של Firebase / Crashlytics) | נאסף, לא משותף. מטרה: Analytics (תיקון קריסות). **חובה**, נאסף מכל המשתמשים |
      | מוצפן בתעבורה? | כן |
      | אפשר לבקש מחיקה? | כן, במסך החשבון ("מחק חשבון") ובכתובת המייל שבמדיניות הפרטיות |
+     > Crashlytics שולח גם פרטי מכשיר (דגם, גרסת Android). ב-Play הם נכללים תחת Diagnostics.
+     > העברת הנתונים ל-Google (Firebase) כספק שירות לא נחשבת "שיתוף" לפי ההגדרות של Play.
+     > נתוני הקריסה לא מקושרים לחשבון המשתמש (האפליקציה לא מגדירה user ID ב-Crashlytics) ונמחקים אוטומטית אחרי 90 יום.
    - **Account deletion**: Play דורש **כתובת URL** שבה אפשר לבקש מחיקת חשבון. אפשר להפנות לסעיף "Deleting your data" במדיניות הפרטיות.
 5. **Store listing**: תיאור קצר ומלא, אייקון 512×512, Feature graphic בגודל 1024×500, וצילומי מסך מתיקיית `screenshots/`.
 6. **Production → Create new release** → העלה את ה-AAB → שלח לבדיקה.
