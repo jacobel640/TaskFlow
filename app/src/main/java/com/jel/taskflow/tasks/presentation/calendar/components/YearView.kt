@@ -20,10 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.presentation.calendar.CalendarViewMode
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable
 fun YearView(
@@ -68,7 +68,7 @@ fun YearView(
                 onDateSelected(monthDate)
                 onViewModeChanged(CalendarViewMode.MONTH)
             }) {
-                Text(monthDate.month.getDisplayName(TextStyle.SHORT, Locale.getDefault()))
+                Text(monthDate.month.getDisplayName(TextStyle.SHORT, currentLocale))
             }
         }
     }

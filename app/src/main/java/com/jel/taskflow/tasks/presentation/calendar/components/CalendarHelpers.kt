@@ -40,12 +40,13 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.domain.model.Task
 import com.jel.taskflow.tasks.presentation.extensions.color
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.util.Locale
+import java.time.format.TextStyle as JavaTextStyle
 
 val daysStartingSunday = DayOfWeek.entries.run {
     listOf(last()) + dropLast(1)
@@ -70,7 +71,7 @@ fun MonthTitle(
             )
         }
         Text(
-            text = "${yearMonth.month.getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())} ${yearMonth.year}",
+            text = "${yearMonth.month.getDisplayName(JavaTextStyle.FULL, currentLocale)} ${yearMonth.year}",
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center
         )
@@ -85,9 +86,9 @@ fun MonthTitle(
 
 @Composable
 fun DaysOfWeekHeader() {
-    val locale = Locale.getDefault()
+    val locale = currentLocale
     val days = daysStartingSunday.map { day ->
-        day.getDisplayName(java.time.format.TextStyle.NARROW, locale)
+        day.getDisplayName(JavaTextStyle.NARROW, locale)
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
         days.forEach { day ->

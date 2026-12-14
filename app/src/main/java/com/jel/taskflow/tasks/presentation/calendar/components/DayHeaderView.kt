@@ -18,9 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable
 fun DayHeaderView(
@@ -48,7 +48,7 @@ fun DayHeaderView(
                     selectedDate.dayOfMonth,
                     selectedDate.month.getDisplayName(
                         TextStyle.FULL,
-                        Locale.getDefault()
+                        currentLocale
                     ),
                     selectedDate.year
                 ),
@@ -56,7 +56,7 @@ fun DayHeaderView(
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = selectedDate.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+                text = selectedDate.dayOfWeek.getDisplayName(TextStyle.FULL, currentLocale),
                 style = MaterialTheme.typography.titleMedium
             )
         }

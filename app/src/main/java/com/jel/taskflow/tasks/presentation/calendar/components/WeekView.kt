@@ -19,11 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.domain.model.Task
 import com.jel.taskflow.tasks.presentation.calendar.CalendarViewMode
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable
 fun WeekView(
@@ -52,7 +52,7 @@ fun WeekView(
                     startOfWeek.dayOfMonth,
                     startOfWeek.month.getDisplayName(
                         TextStyle.FULL,
-                        Locale.getDefault()
+                        currentLocale
                     )
                 ),
                 style = MaterialTheme.typography.titleMedium
