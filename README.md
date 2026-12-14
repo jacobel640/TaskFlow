@@ -35,7 +35,7 @@ TaskFlow is built to demonstrate modern Android development best practices, feat
 
 ### 🔔 Background & System Integrations
 * **Daily Notifications:** Never miss a task! A daily summary of today's tasks, scheduled with `AlarmManager`. You choose the time and the days.
-* **Boot Receiver:** Automatically reschedules notifications when the device reboots.
+* **Boot Receiver:** Automatically reschedules the daily notification after a reboot, an app update, or a change of the clock or time zone.
 * **User Preferences:** Saves user settings (like notification times and sorting preferences) safely using `DataStore Preferences`.
 
 ### ☁️ Offline-First with Cloud Backup
