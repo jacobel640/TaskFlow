@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.jel.taskflow.R
 
 @Composable
 fun UndoRedoControl(
@@ -43,7 +45,7 @@ fun UndoRedoControl(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Undo,
-                    contentDescription = "Undo",
+                    contentDescription = stringResource(R.string.undo_action),
                     tint = if (canUndo) MaterialTheme.colorScheme.onSurface else Color.Gray.copy(
                         alpha = 0.3f
                     )
@@ -62,7 +64,7 @@ fun UndoRedoControl(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Redo,
-                    contentDescription = "Redo",
+                    contentDescription = stringResource(R.string.redo),
                     tint = if (canRedo) MaterialTheme.colorScheme.onSurface else Color.Gray.copy(
                         alpha = 0.3f
                     )

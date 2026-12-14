@@ -26,7 +26,7 @@ fun DeleteConfirmDialog(
             Icon(
                 imageVector = Icons.Rounded.Delete,
                 tint = MaterialTheme.colorScheme.error,
-                contentDescription = "Delete Task Dialog"
+                contentDescription = null
             )
         },
         text = {

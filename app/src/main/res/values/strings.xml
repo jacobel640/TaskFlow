@@ -56,9 +56,7 @@
     <string name="back">Go Back</string>
     <string name="notification_saved_message">Notification saved and will be triggered at %1$s:%2$s on selected days</string>
     <string name="set_daily_notification">Set daily notification</string>
-    <string name="toggle_expanded">Toggle expanded</string>
     <string name="restore_task_changes">Restore task changes</string>
-    <string name="toggle_filters">Toggle filters</string>
     <string name="clear_text">Clear text</string>
     <string name="toggle_sort_direction">Toggle sort direction</string>
     <string name="all">All</string>
@@ -110,4 +108,16 @@
     <string name="auth_error_unavailable">Sign in is not available in this build</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="privacy_policy_url" translatable="false">https://github.com/jacobel640/taskflow/blob/master/PRIVACY_POLICY.md</string>
+    <string name="redo">Redo</string>
+    <string name="clear_due_date">Clear due date</string>
+    <string name="previous_day">Previous day</string>
+    <string name="next_day">Next day</string>
+    <string name="previous_week">Previous week</string>
+    <string name="next_week">Next week</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="previous_year">Previous year</string>
+    <string name="next_year">Next year</string>
+    <string name="open_task">open task</string>
+    <string name="mark_as_status">Mark as %1$s</string>
 </resources>

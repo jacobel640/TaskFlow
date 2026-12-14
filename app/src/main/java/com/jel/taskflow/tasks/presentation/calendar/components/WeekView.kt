@@ -44,7 +44,7 @@ fun WeekView(
             IconButton(onClick = { onDateSelected(selectedDate.minusDays(7)) }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.NavigateBefore,
-                    contentDescription = "Previous Week"
+                    contentDescription = stringResource(R.string.previous_week)
                 )
             }
             Text(
@@ -60,7 +60,7 @@ fun WeekView(
             IconButton(onClick = { onDateSelected(selectedDate.plusDays(7)) }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.NavigateNext,
-                    contentDescription = "Next Week"
+                    contentDescription = stringResource(R.string.next_week)
                 )
             }
         }

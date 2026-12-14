@@ -37,7 +37,7 @@ fun DayHeaderView(
         IconButton(onClick = { onDateSelected(selectedDate.minusDays(1)) }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.NavigateBefore,
-                contentDescription = "Previous Day"
+                contentDescription = stringResource(R.string.previous_day)
             )
         }
         Column(
@@ -63,7 +63,7 @@ fun DayHeaderView(
         IconButton(onClick = { onDateSelected(selectedDate.plusDays(1)) }) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.NavigateNext,
-                contentDescription = "Next Day"
+                contentDescription = stringResource(R.string.next_day)
             )
         }
     }

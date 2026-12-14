@@ -56,12 +56,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.jel.taskflow.R
 import com.jel.taskflow.core.components.IndicatorChip
 import com.jel.taskflow.core.theme.TaskFlowTheme
 import com.jel.taskflow.core.utils.toRelativeDay
@@ -110,6 +114,14 @@ fun TaskItem(
     )
     var showDeleteConfirmDialog by remember { mutableStateOf(false) }
 
+    // TalkBack and Switch Access users can't swipe the item or may not find the buttons that
+    // appear only when it is expanded, so the same actions are offered in the actions menu
+    val targetStatus = if (task.status == Status.COMPLETED) Status.TODO else Status.COMPLETED
+    val toggleStatusLabel = stringResource(R.string.mark_as_status, stringResource(targetStatus.labelRes))
+    val editLabel = stringResource(R.string.edit_task)
+    val deleteLabel = stringResource(R.string.delete_task)
+    val openTaskLabel = stringResource(R.string.open_task)
+
     if (showDeleteConfirmDialog) {
         DeleteConfirmDialog(
             taskTitle = task.title,
@@ -130,7 +142,14 @@ fun TaskItem(
                     shape = itemShape,
                     clip = false
                 )
-                .clickable(onClick = onClick),
+                .clickable(onClickLabel = openTaskLabel, onClick = onClick)
+                .semantics {
+                    customActions = listOf(
+                        CustomAccessibilityAction(toggleStatusLabel) { onComplete(); true },
+                        CustomAccessibilityAction(editLabel) { onEditClick(); true },
+                        CustomAccessibilityAction(deleteLabel) { showDeleteConfirmDialog = true; true }
+                    )
+                },
             width = 3.dp,
             itemShape = itemShape,
             indicationColor =
@@ -175,12 +194,12 @@ fun TaskItem(
                         if (expanded) {
                             Icon(
                                 imageVector = Icons.Rounded.KeyboardArrowUp,
-                                contentDescription = "Collapse"
+                                contentDescription = stringResource(R.string.collapse)
                             )
                         } else {
                             Icon(
                                 imageVector = Icons.Rounded.KeyboardArrowDown,
-                                contentDescription = "Expand"
+                                contentDescription = stringResource(R.string.expand)
                             )
                         }
                     }
@@ -199,14 +218,14 @@ fun TaskItem(
                             IconButton(onClick = onEditClick) {
                                 Icon(
                                     imageVector = Icons.Rounded.EditNote,
-                                    contentDescription = "Edit Task"
+                                    contentDescription = editLabel
                                 )
                             }
                             IconButton(onClick = { showDeleteConfirmDialog = true }) {
                                 Icon(
                                     imageVector = Icons.Rounded.Delete,
                                     tint = MaterialTheme.colorScheme.error,
-                                    contentDescription = "Delete Task"
+                                    contentDescription = deleteLabel
                                 )
                             }
                         }
@@ -433,7 +452,8 @@ fun SwipeToCompleteBackground(
                 Icon(
                     imageVector = targetStatus.imageVector,
                     tint = targetStatus.color,
-                    contentDescription = "Toggle Complete Task",
+                    // visual feedback for the swipe only, the action itself is a custom accessibility action
+                    contentDescription = null,
                     modifier = Modifier.scale(iconScale)
                 )
             }
