@@ -31,6 +31,11 @@
             </intent-filter>
         </activity>
 
+        <!-- crash reports are sent from release builds only (see buildTypes in app/build.gradle.kts) -->
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="${crashlyticsCollectionEnabled}" />
+
         <receiver
             android:name=".tasks.framework.workers.AlarmReceiver"
             android:exported="false" />

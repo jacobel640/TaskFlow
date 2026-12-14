@@ -9,10 +9,13 @@ plugins {
 }
 
 // Firebase config - downloaded from the Firebase console (not committed). Without it the app runs
-// in local-only mode (no Google sign in and no backup), which is enough for local development
+// in local-only mode (no Google sign in, no backup and no crash reports), which is enough for
+// local development
 val hasFirebaseConfig = file("google-services.json").exists()
 if (hasFirebaseConfig) {
     apply(plugin = libs.plugins.google.services.get().pluginId)
+    // uploads the R8 mapping file of release builds, so crash reports show readable stack traces
+    apply(plugin = libs.plugins.firebase.crashlytics.get().pluginId)
 }
 
 // release signing - read from keystore.properties (not committed) or from environment variables (CI)
@@ -53,7 +56,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // crashes while developing are not reported (read by the manifest)
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = false
+        }
         release {
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = true
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -128,6 +136,7 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)

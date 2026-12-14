@@ -21,8 +21,13 @@
    הקובץ מופיע ב-`.gitignore`. בלעדיו גרסת debug רצה במצב מקומי בלבד (בלי התחברות וגיבוי), ובניית release נכשלת.
 5. **Authentication → Sign-in method → Google → Enable**. בחר אימייל תמיכה ושמור.
    אחרי ההפעלה, הורד שוב את `google-services.json`. הוא צריך לכלול `oauth_client` מסוג 3 (Web client).
-6. **Firestore Database → Create database** במצב **production**, ובחר אזור (למשל `eur3` / `europe-west`).
-7. פרוס את חוקי האבטחה מהריפו:
+6. **Crashlytics**: בתפריט **Run → Crashlytics** (או **Release & Monitor → Crashlytics**) לחץ **Enable Crashlytics** / **Get started**.
+   ה-SDK כבר באפליקציה, אין צורך בשינויי קוד. הלוח מתחיל להציג נתונים אחרי הקריסה הראשונה של גרסת release.
+   - דיווח הקריסות **כבוי בגרסת debug** ופעיל בגרסת release בלבד.
+   - בלי `google-services.json` ה-plugin של Crashlytics לא מופעל בכלל (כמו `google-services`), אז בנייה מקומית ו-CI ממשיכים לעבוד.
+   - בבניית release ה-plugin מעלה את קובץ המיפוי של R8 ל-Firebase אוטומטית (צריך חיבור לאינטרנט בזמן הבנייה), וכך ה-stack traces בלוח קריאים.
+7. **Firestore Database → Create database** במצב **production**, ובחר אזור (למשל `eur3` / `europe-west`).
+8. פרוס את חוקי האבטחה מהריפו:
    ```bash
    npm install -g firebase-tools
    firebase login
@@ -71,7 +76,8 @@ keyPassword=********
    ```
    הקובץ ייווצר ב-`app/build/outputs/bundle/release/app-release.aab`.
 3. גרסת release נבנית עם R8 (כיווץ וערפול). קובץ המיפוי לפענוח קריסות נמצא ב-
-   `app/build/outputs/mapping/release/mapping.txt`. Play Console מקבל אותו אוטומטית מתוך ה-AAB.
+   `app/build/outputs/mapping/release/mapping.txt`. Play Console מקבל אותו אוטומטית מתוך ה-AAB,
+   ו-Crashlytics מקבל אותו בזמן הבנייה (סעיף 1.6).
 
 ### בנייה ב-GitHub Actions
 
@@ -146,4 +152,5 @@ base64 -w 0 app/google-services.json
 - [ ] מחיקת חשבון: המסמכים נמחקים מ-Firestore והחשבון נמחק מ-Authentication.
 - [ ] ההתראה היומית מגיעה (בחלון של עד כ-10 דקות מהשעה שנבחרה).
 - [ ] שדרוג מהגרסה הקודמת (מסד נתונים v4) שומר את כל המשימות.
+- [ ] קריסה בגרסת release מופיעה בלוח של Crashlytics עם stack trace קריא (לא מעורפל).
 - [ ] בדיקה של גרסת **release** (ולא רק debug) מתוך מסלול הבדיקה הפנימית ב-Play.

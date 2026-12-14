@@ -101,6 +101,7 @@ This project strictly follows **Clean Architecture** principles (Data, Domain, a
 * **Room Database:** Local SQLite database mapping for offline task storage.
 * **Firebase Authentication + Credential Manager:** Sign in with Google.
 * **Cloud Firestore:** Per-user cloud backup (`users/{uid}/tasks`), with last-write-wins sync and security rules in `firestore.rules`.
+* **Firebase Crashlytics:** Crash reports from release builds (off in debug builds).
 * **DataStore Preferences:** Asynchronous preference saving (replacing SharedPreferences).
 * **Dagger Hilt:** Dependency Injection to ensure components are decoupled and testable.
 
