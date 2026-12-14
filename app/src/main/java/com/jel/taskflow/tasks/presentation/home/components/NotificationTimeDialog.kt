@@ -34,13 +34,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.framework.workers.NotificationScheduler
 import com.jel.taskflow.tasks.presentation.calendar.components.daysStartingSunday
 import com.jel.taskflow.tasks.presentation.home.HomeViewModel
@@ -73,7 +73,7 @@ fun NotificationTimeDialog(
         is24Hour = true)
 
     val daysMap = daysStartingSunday.map { day ->
-        Pair(day.getDisplayName(TextStyle.NARROW, LocalLocale.current.platformLocale), day)
+        Pair(day.getDisplayName(TextStyle.NARROW, currentLocale), day)
     }
 
     var selectedDays by remember { mutableStateOf(savedNotificationSettings.days) }

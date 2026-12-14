@@ -78,7 +78,12 @@ fun ScrollableTextField(
     val isFocused by actualInteractionSource.collectIsFocusedAsState()
 
     val textColor = textStyle.color.takeOrElse {
-        colors.textColor(enabled, isError, isFocused)
+        when {
+            !enabled -> colors.disabledTextColor
+            isError -> colors.errorTextColor
+            isFocused -> colors.focusedTextColor
+            else -> colors.unfocusedTextColor
+        }
     }
     val mergedTextStyle = textStyle.merge(TextStyle(color = textColor))
 
@@ -131,7 +136,7 @@ fun ScrollableTextField(
             enabled = enabled,
             readOnly = readOnly,
             textStyle = mergedTextStyle,
-            cursorBrush = SolidColor(colors.cursorColor(isError)),
+            cursorBrush = SolidColor(if (isError) colors.errorCursorColor else colors.cursorColor),
             visualTransformation = visualTransformation,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
