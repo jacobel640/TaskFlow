@@ -57,13 +57,14 @@ keyPassword=********
 ```
 
 אפשר גם להגדיר משתני סביבה (ל-CI): `TASKFLOW_KEYSTORE_FILE`, `TASKFLOW_KEYSTORE_PASSWORD`,
-`TASKFLOW_KEY_ALIAS`, `TASKFLOW_KEY_PASSWORD`.
+`TASKFLOW_KEY_ALIAS`, `TASKFLOW_KEY_PASSWORD`. כך עובד ה-workflow של ה-release ב-GitHub Actions (סעיף 4).
 
 > שמור גיבוי של קובץ ה-`.jks` ושל הסיסמאות במקום בטוח. אם הם הולכים לאיבוד אפשר לבקש איפוס מפתח ההעלאה מ-Play, אבל זה תהליך איטי.
 
 ## 4. בניית ה-App Bundle
 
-1. העלה את `versionCode` (וגם את `versionName`) ב-`app/build.gradle.kts` לפני **כל** העלאה.
+1. העלה את `versionCode` (וגם את `versionName`) ב-`app/build.gradle.kts` לפני **כל** העלאה
+   (בבנייה דרך GitHub Actions ה-`versionCode` נקבע אוטומטית, ראה למטה).
 2. בנה:
    ```bash
    ./gradlew bundleRelease
@@ -71,6 +72,39 @@ keyPassword=********
    הקובץ ייווצר ב-`app/build/outputs/bundle/release/app-release.aab`.
 3. גרסת release נבנית עם R8 (כיווץ וערפול). קובץ המיפוי לפענוח קריסות נמצא ב-
    `app/build/outputs/mapping/release/mapping.txt`. Play Console מקבל אותו אוטומטית מתוך ה-AAB.
+
+### בנייה ב-GitHub Actions
+
+בריפו יש שני workflows (קבצי הגדרה שרצים על השרתים של GitHub):
+
+- **CI** (`.github/workflows/ci.yml`): רץ על כל Pull Request ועל כל push ל-`master`. בונה גרסת debug,
+  מריץ בדיקות יחידה ו-lint. לא צריך secrets.
+- **Release bundle** (`.github/workflows/release.yml`): בונה AAB חתום. מפעילים אותו ידנית
+  (**Actions → Release bundle → Run workflow**) או בדחיפת תג שמתחיל ב-`v` (למשל `v1.0`).
+  ה-AAB וקובץ `mapping.txt` נשמרים כ-artifacts בעמוד הריצה. ה-workflow **לא** מעלה ל-Play, את ההעלאה עושים ידנית.
+
+ה-workflow של ה-release צריך את ה-secrets האלה (**Settings → Secrets and variables → Actions → New repository secret**):
+
+| שם ה-secret | תוכן |
+|-------------|------|
+| `TASKFLOW_KEYSTORE_BASE64` | קובץ ה-`.jks` של מפתח ההעלאה, מקודד ב-base64 |
+| `TASKFLOW_KEYSTORE_PASSWORD` | סיסמת ה-keystore (`storePassword`) |
+| `TASKFLOW_KEY_ALIAS` | שם המפתח (`keyAlias`), למשל `upload` |
+| `TASKFLOW_KEY_PASSWORD` | סיסמת המפתח (`keyPassword`) |
+| `GOOGLE_SERVICES_JSON_BASE64` | הקובץ `app/google-services.json`, מקודד ב-base64 |
+
+קידוד ל-base64 (בשורה אחת, בלי ירידות שורה):
+
+```bash
+base64 -w 0 taskflow-upload.jks          # Linux
+base64 -i taskflow-upload.jks | tr -d '\n'   # macOS
+base64 -w 0 app/google-services.json
+```
+
+**versionCode:** הערך ב-`app/build.gradle.kts` נשאר ברירת המחדל לבנייה מקומית. ב-workflow הוא נקבע
+ממשתנה הסביבה `TASKFLOW_VERSION_CODE`: הערך שמקלידים בשדה `version_code` בהפעלה ידנית, ואם השדה ריק
+(או בהפעלה מתג) מספר הריצה של ה-workflow. כל העלאה ל-Play חייבת מספר גבוה מכל הקודמות, אז אם העלית
+בנייה מקומית עם מספר גבוה יותר, הקלד מספר ידנית.
 
 ## 5. Play Console
 

@@ -34,7 +34,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // must be increased for every upload to Google Play
-        versionCode = 1
+        // the release workflow overrides it with TASKFLOW_VERSION_CODE (see docs/PLAY_RELEASE.md)
+        versionCode = System.getenv("TASKFLOW_VERSION_CODE")?.toIntOrNull() ?: 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
