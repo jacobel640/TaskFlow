@@ -1,6 +1,6 @@
 # TaskFlow Privacy Policy
 
-_Last updated: <!-- FILL IN: publication date -->_
+_Last updated: December 14, 2026_
 
 TaskFlow ("the app") is a task management app. This policy explains which data the app handles and why.
 
@@ -53,7 +53,7 @@ Daily reminder notifications are scheduled locally on your device. No data is se
 - **In the app:** Account screen → **Delete account**. This permanently deletes your account and every
   task backed up in the cloud. Tasks stored on your device remain there until you delete them or
   uninstall the app.
-- **Without the app:** send a deletion request to <!-- FILL IN: contact email --> from the email address of your
+- **Without the app:** send a deletion request to Jel640.dev@gmail.com from the email address of your
   Google account, and the account and its data will be deleted within 30 days.
 
 Signing out stops the backup. It does not delete data that was already backed up.
@@ -65,4 +65,4 @@ The app is not directed at children under 13.
 If this policy changes, the new version will be published on this page with an updated date.
 
 ## Contact
-<!-- FILL IN: contact email -->
+Jel640.dev@gmail.com
