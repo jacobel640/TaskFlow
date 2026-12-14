@@ -8,7 +8,8 @@
 # Room, Hilt, WorkManager and Firebase ship their own consumer rules.
 # Firestore documents are mapped by hand (TaskFirestoreMapper), so no model classes need keeping.
 
-# keep line numbers so stack traces from Play Console are readable after deobfuscation
+# keep line numbers so stack traces from Play Console and Firebase Crashlytics are readable after
+# deobfuscation
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 

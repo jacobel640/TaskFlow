@@ -18,12 +18,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.presentation.calendar.CalendarViewMode
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable
 fun YearView(
@@ -46,7 +48,7 @@ fun YearView(
                 IconButton(onClick = { onDateSelected(selectedDate.minusYears(1)) }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.NavigateBefore,
-                        contentDescription = "Previous Year"
+                        contentDescription = stringResource(R.string.previous_year)
                     )
                 }
                 Text(
@@ -57,7 +59,7 @@ fun YearView(
                 IconButton(onClick = { onDateSelected(selectedDate.plusYears(1)) }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.NavigateNext,
-                        contentDescription = "Next Year"
+                        contentDescription = stringResource(R.string.next_year)
                     )
                 }
             }
@@ -68,7 +70,7 @@ fun YearView(
                 onDateSelected(monthDate)
                 onViewModeChanged(CalendarViewMode.MONTH)
             }) {
-                Text(monthDate.month.getDisplayName(TextStyle.SHORT, Locale.getDefault()))
+                Text(monthDate.month.getDisplayName(TextStyle.SHORT, currentLocale))
             }
         }
     }

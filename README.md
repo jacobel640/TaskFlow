@@ -34,8 +34,8 @@ TaskFlow is built to demonstrate modern Android development best practices, feat
 * Switch effortlessly between **Daily**, **Weekly**, **Monthly**, and **Yearly** perspectives.
 
 ### 🔔 Background & System Integrations
-* **Daily Notifications:** Never miss a task! Powered by `WorkManager` and `AlarmManager` for reliable, scheduled reminders. You can configure the exact notification time.
-* **Boot Receiver:** Automatically reschedules notifications when the device reboots.
+* **Daily Notifications:** Never miss a task! A daily summary of today's tasks, scheduled with `AlarmManager`. You choose the time and the days.
+* **Boot Receiver:** Automatically reschedules the daily notification after a reboot, an app update, or a change of the clock or time zone.
 * **User Preferences:** Saves user settings (like notification times and sorting preferences) safely using `DataStore Preferences`.
 
 ### ☁️ Offline-First with Cloud Backup
@@ -101,11 +101,13 @@ This project strictly follows **Clean Architecture** principles (Data, Domain, a
 * **Room Database:** Local SQLite database mapping for offline task storage.
 * **Firebase Authentication + Credential Manager:** Sign in with Google.
 * **Cloud Firestore:** Per-user cloud backup (`users/{uid}/tasks`), with last-write-wins sync and security rules in `firestore.rules`.
+* **Firebase Crashlytics:** Crash reports from release builds (off in debug builds).
 * **DataStore Preferences:** Asynchronous preference saving (replacing SharedPreferences).
 * **Dagger Hilt:** Dependency Injection to ensure components are decoupled and testable.
 
 ### Background Processing
-* **WorkManager:** For deferrable, guaranteed background work (e.g., DailyTaskWorker).
+* **WorkManager:** For deferrable, guaranteed background work (`SyncWorker` uploads and downloads the cloud backup).
+* **AlarmManager:** Schedules the daily summary notification (`NotificationScheduler`, `AlarmReceiver`).
 * **Broadcast Receivers:** For handling system events like boot completed and alarms.
 
 ---
@@ -154,4 +156,4 @@ Contributions are what make the open-source community such an amazing place to l
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the Apache License 2.0. See [`LICENSE`](LICENSE) for more information.

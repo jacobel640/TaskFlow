@@ -5,17 +5,19 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -34,13 +36,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.framework.workers.NotificationScheduler
 import com.jel.taskflow.tasks.presentation.calendar.components.daysStartingSunday
 import com.jel.taskflow.tasks.presentation.home.HomeViewModel
@@ -72,8 +77,9 @@ fun NotificationTimeDialog(
         initialMinute = savedNotificationSettings.minute,
         is24Hour = true)
 
+    val locale = currentLocale
     val daysMap = daysStartingSunday.map { day ->
-        Pair(day.getDisplayName(TextStyle.NARROW, LocalLocale.current.platformLocale), day)
+        Pair(day.getDisplayName(TextStyle.NARROW, locale), day)
     }
 
     var selectedDays by remember { mutableStateOf(savedNotificationSettings.days) }
@@ -83,7 +89,10 @@ fun NotificationTimeDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.choose_time_and_days)) },
         text = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 TimePicker(state = timePickerState)
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -95,32 +104,53 @@ fun NotificationTimeDialog(
                     textAlign = TextAlign.Start
                 )
 
-                Row(
+                // every day is a 48dp touch target around a 36dp circle. Seven of them don't fit in
+                // one row of a dialog on a phone, so they wrap into two rows
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.Center,
+                    maxItemsInEachRow = 4
                 ) {
                     daysMap.forEach { (label, day) ->
                         val isSelected = selectedDays.contains(day)
+                        val dayName = day.getDisplayName(TextStyle.FULL, locale)
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                                .clickable {
-                                    selectedDays = if (isSelected) {
-                                        if (selectedDays.size > 1) selectedDays - day else selectedDays
-                                    } else {
-                                        selectedDays + day
+                                .toggleable(
+                                    value = isSelected,
+                                    role = Role.Checkbox,
+                                    onValueChange = {
+                                        selectedDays = if (isSelected) {
+                                            if (selectedDays.size > 1) selectedDays - day else selectedDays
+                                        } else {
+                                            selectedDays + day
+                                        }
                                     }
-                                },
+                                )
+                                // TalkBack reads the full name of the day instead of its first letter
+                                .clearAndSetSemantics { contentDescription = dayName },
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = label,
-                                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .background(
+                                        color =
+                                            if (isSelected) MaterialTheme.colorScheme.primary
+                                            else MaterialTheme.colorScheme.surfaceVariant,
+                                        shape = CircleShape
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = label,
+                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }

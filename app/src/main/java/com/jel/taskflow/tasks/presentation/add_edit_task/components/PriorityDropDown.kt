@@ -17,7 +17,6 @@ import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
@@ -35,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.jel.taskflow.R
@@ -49,7 +50,7 @@ import com.jel.taskflow.tasks.presentation.extensions.options
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PriorityDropDown(
     modifier: Modifier = Modifier,
@@ -152,7 +153,7 @@ fun PriorityDropDownItem(
     isSelected: Boolean
 ) {
     DropdownMenuItem(
-        modifier = modifier,
+        modifier = modifier.semantics { selected = isSelected },
         text = {
             Text(
                 text = stringResource(priority.labelRes),
@@ -164,7 +165,7 @@ fun PriorityDropDownItem(
             if (isSelected) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = "Selected Priority",
+                    contentDescription = null,
                     tint = priority.color
                 )
             }

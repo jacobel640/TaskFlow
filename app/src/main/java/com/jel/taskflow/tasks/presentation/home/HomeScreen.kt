@@ -246,8 +246,10 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel(), navController: NavCon
                         )
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Add, // Icons.Rounded.KeyboardArrowUp,
-                            contentDescription = stringResource(R.string.add_task)
+                            imageVector = Icons.Rounded.Add,
+                            // the label next to the icon is hidden while the list is scrolled
+                            contentDescription =
+                                if (firstListItemShown) stringResource(R.string.add_task) else null
                         )
                         AnimatedVisibility(visible = !firstListItemShown) {
                             Text(
@@ -279,7 +281,7 @@ fun HomeScreen(viewModel: HomeViewModel = hiltViewModel(), navController: NavCon
                     Button(onClick = { navController.navigate(Screen.AddEditTaskScreen.route) }) {
                         Icon(
                             imageVector = Icons.Rounded.AddTask,
-                            contentDescription = stringResource(R.string.create_new_task)
+                            contentDescription = null
                         )
                         Spacer(modifier = Modifier.padding(horizontal = 5.dp))
                         Text(text = stringResource(R.string.create_new_task))
@@ -372,7 +374,7 @@ fun TasksList(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Clear,
-                                contentDescription = stringResource(R.string.clear_filters)
+                                contentDescription = null
                             )
                             Spacer(modifier = Modifier.padding(horizontal = 5.dp))
                             Text(text = stringResource(R.string.clear_filters))
@@ -476,7 +478,9 @@ fun SectionHeader(text: String, isExpanded: Boolean, onExpandClick: () -> Unit) 
             IconButton(onClick = onExpandClick) {
                 Icon(
                     imageVector = if (isExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = stringResource(R.string.toggle_expanded)
+                    contentDescription = stringResource(
+                        if (isExpanded) R.string.collapse else R.string.expand
+                    )
                 )
             }
         }

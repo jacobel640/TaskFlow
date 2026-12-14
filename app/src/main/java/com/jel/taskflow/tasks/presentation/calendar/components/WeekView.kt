@@ -19,11 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.domain.model.Task
 import com.jel.taskflow.tasks.presentation.calendar.CalendarViewMode
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable
 fun WeekView(
@@ -44,7 +44,7 @@ fun WeekView(
             IconButton(onClick = { onDateSelected(selectedDate.minusDays(7)) }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.NavigateBefore,
-                    contentDescription = "Previous Week"
+                    contentDescription = stringResource(R.string.previous_week)
                 )
             }
             Text(
@@ -52,7 +52,7 @@ fun WeekView(
                     startOfWeek.dayOfMonth,
                     startOfWeek.month.getDisplayName(
                         TextStyle.FULL,
-                        Locale.getDefault()
+                        currentLocale
                     )
                 ),
                 style = MaterialTheme.typography.titleMedium
@@ -60,7 +60,7 @@ fun WeekView(
             IconButton(onClick = { onDateSelected(selectedDate.plusDays(7)) }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.NavigateNext,
-                    contentDescription = "Next Week"
+                    contentDescription = stringResource(R.string.next_week)
                 )
             }
         }

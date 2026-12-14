@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -40,12 +41,14 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jel.taskflow.R
+import com.jel.taskflow.core.utils.currentLocale
 import com.jel.taskflow.tasks.domain.model.Task
 import com.jel.taskflow.tasks.presentation.extensions.color
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.util.Locale
+import java.time.format.TextStyle as JavaTextStyle
 
 val daysStartingSunday = DayOfWeek.entries.run {
     listOf(last()) + dropLast(1)
@@ -66,18 +69,18 @@ fun MonthTitle(
         IconButton(onClick = onPreviousMonth) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.NavigateBefore,
-                contentDescription = "Previous Month"
+                contentDescription = stringResource(R.string.previous_month)
             )
         }
         Text(
-            text = "${yearMonth.month.getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())} ${yearMonth.year}",
+            text = "${yearMonth.month.getDisplayName(JavaTextStyle.FULL, currentLocale)} ${yearMonth.year}",
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center
         )
         IconButton(onClick = onNextMonth) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.NavigateNext,
-                contentDescription = "Next Month"
+                contentDescription = stringResource(R.string.next_month)
             )
         }
     }
@@ -85,9 +88,9 @@ fun MonthTitle(
 
 @Composable
 fun DaysOfWeekHeader() {
-    val locale = Locale.getDefault()
+    val locale = currentLocale
     val days = daysStartingSunday.map { day ->
-        day.getDisplayName(java.time.format.TextStyle.NARROW, locale)
+        day.getDisplayName(JavaTextStyle.NARROW, locale)
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
         days.forEach { day ->
